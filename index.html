@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unit 3 Easy Game</title>
+    <style>
+        :root {
+            --primary-pink: #ff6584;
+            --primary-purple: #845ec2;
+            --dark-purple: #2b1055;
+            --light-bg: #f9f6ff;
+            --white: #ffffff;
+            --success: #2ed573;
+            --danger: #ff4757;
+        }
+
+        * {
+            box-sizing: border-box;
+            user-select: none;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, var(--dark-purple), var(--primary-purple));
+            color: #333;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .card {
+            background: var(--light-bg);
+            width: 100%;
+            max-width: 430px;
+            padding: 28px 22px;
+            border-radius: 28px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+            text-align: center;
+            animation: fadeIn 0.35s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .badge-unit {
+            display: inline-block;
+            background: #efe7fc;
+            color: var(--primary-purple);
+            font-weight: 800;
+            font-size: 12px;
+            padding: 5px 14px;
+            border-radius: 20px;
+            margin-bottom: 8px;
+        }
+
+        .stars-badge {
+            font-size: 34px;
+            margin-bottom: 6px;
+        }
+
+        h1 {
+            color: var(--primary-purple);
+            margin: 0 0 8px 0;
+            font-size: 25px;
+            font-weight: 800;
+        }
+
+        p.subtitle {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 18px;
+            line-height: 1.5;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, var(--primary-pink), var(--primary-purple));
+            color: var(--white);
+            border: none;
+            padding: 13px 18px;
+            font-size: 15px;
+            font-weight: 700;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(255, 101, 132, 0.35);
+            transition: all 0.2s ease;
+            margin: 7px 0;
+            width: 100%;
+            display: block;
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .level-btn {
+            background: var(--white);
+            color: var(--primary-purple);
+            border: 2px solid var(--primary-purple);
+            box-shadow: 0 4px 10px rgba(132, 94, 194, 0.12);
+            text-align: left;
+            padding: 13px 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .audio-btn {
+            background: linear-gradient(135deg, #ff758c, #ff7eb3);
+            color: var(--white);
+            border: none;
+            border-radius: 25px;
+            padding: 8px 16px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            margin: 4px auto 12px auto;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            box-shadow: 0 4px 10px rgba(255, 117, 140, 0.3);
+            width: 70%;
+        }
+
+        .choice-btn {
+            background: var(--white);
+            color: #444;
+            border: 2px solid #e2d9f3;
+            margin: 7px 0;
+            text-align: left;
+            padding: 12px 16px;
+            font-weight: 600;
+            font-size: 14px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+
+        .choice-btn.correct {
+            background: var(--success) !important;
+            color: var(--white) !important;
+            border-color: var(--success) !important;
+        }
+
+        .choice-btn.wrong {
+            background: var(--danger) !important;
+            color: var(--white) !important;
+            border-color: var(--danger) !important;
+        }
+
+        .stats-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 700;
+            color: var(--primary-purple);
+            margin-bottom: 14px;
+            background: #efe7fc;
+            padding: 10px 16px;
+            border-radius: 15px;
+            font-size: 13px;
+        }
+
+        .question-img {
+            width: 64px;
+            height: 64px;
+            margin: 0 auto 8px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--white);
+            border-radius: 50%;
+            font-size: 32px;
+            box-shadow: 0 4px 10px rgba(132, 94, 194, 0.15);
+            border: 2px solid #dcd0f5;
+        }
+
+        .question-box {
+            background: var(--white);
+            padding: 14px;
+            border-radius: 18px;
+            border: 2px dashed #dcd0f5;
+            margin-bottom: 14px;
+            min-height: 58px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--dark-purple);
+            text-align: center;
+            line-height: 1.4;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .score-big {
+            font-size: 38px;
+            font-weight: 800;
+            color: var(--primary-pink);
+            margin: 10px 0;
+        }
+
+        .back-btn {
+            background: transparent;
+            color: #888;
+            border: none;
+            box-shadow: none;
+            text-decoration: underline;
+            font-size: 13px;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <!-- شاشة البداية -->
+        <div id="home-screen">
+            <div class="badge-unit">UNIT 3 • 15 QUESTIONS</div>
+            <div class="stars-badge">🚀✨🤖</div>
+            <h1>What Will Be, Will Be</h1>
+            <p class="subtitle">Simple, fun, and quick practice for Unit 3!</p>
+            <button class="btn" onclick="showMenu()">Start Game 🚀</button>
+        </div>
+
+        <!-- شاشة اختيار الأقسام -->
+        <div id="menu-screen" class="hidden">
+            <div class="badge-unit">UNIT 3</div>
+            <h1>Pick a Part</h1>
+            <p class="subtitle">Each part has 5 easy questions:</p>
+
+            <button class="btn level-btn" onclick="startSection(1)">
+                <span>1. Future (Will / Going to)</span>
+                <span>5 Qs</span>
+            </button>
+            <button class="btn level-btn" onclick="startSection(2)">
+                <span>2. Tag Questions</span>
+                <span>5 Qs</span>
+            </button>
+            <button class="btn level-btn" onclick="startSection(3)">
+                <span>3. Easy Words</span>
+                <span>5 Qs</span>
+            </button>
+
+            <button class="btn back-btn" onclick="goHome()">Back to Home</button>
+        </div>
+
+        <!-- شاشة اللعب -->
+        <div id="game-screen" class="hidden">
+            <div class="stats-bar">
+                <span id="section-title">Part 1</span>
+                <span id="score-display">Score: 0</span>
+            </div>
+
+            <div class="question-img" id="q-icon">🚀</div>
+
+            <button class="audio-btn" onclick="speakQuestion()">
+                <span>🔊</span> Listen
+            </button>
+
+            <div class="question-box" id="question-text">
+                Question text goes here...
+            </div>
+
+            <div id="choices-container"></div>
+        </div>
+
+        <!-- شاشة النتيجة -->
+        <div id="end-screen" class="hidden">
+            <div class="stars-badge" id="end-emoji">🏆</div>
+            <h1 id="end-title">Great Job!</h1>
+            <div class="score-big" id="final-score">0 / 50</div>
+            <p class="subtitle" id="end-desc">You finished this part!</p>
+            <button class="btn" onclick="showMenu()">Play Another Part 🔄</button>
+            <button class="btn back-btn" onclick="goHome()">Main Menu</button>
+        </div>
+    </div>
+
+    <script>
+        const easyUnit3 = {
+            1: [
+                { q: "Maybe robots ___ help us at home.", audio: "Maybe robots will help us at home.", icon: "🤖", choices: ["will", "are", "was", "did"], correct: 0 },
+                { q: "Look at the clouds! It ___ rain.", audio: "Look at the clouds! It is going to rain.", icon: "🌧️", choices: ["will be", "is going to", "going", "were"], correct: 1 },
+                { q: "I ___ call you tonight.", audio: "I will call you tonight.", icon: "📱", choices: ["am", "will", "was", "have"], correct: 1 },
+                { q: "She ___ travel tomorrow.", audio: "She is going to travel tomorrow.", icon: "✈️", choices: ["is going to", "go", "going", "were"], correct: 0 },
+                { q: "People ___ live on Mars one day.", audio: "People will live on Mars one day.", icon: "🪐", choices: ["will", "are", "did", "was"], correct: 0 }
+            ],
+            2: [
+                { q: "You like English, ___?", audio: "You like English, don't you?", icon: "😊", choices: ["don't you", "do you", "aren't you", "won't you"], correct: 0 },
+                { q: "He is a student, ___?", audio: "He is a student, isn't he?", icon: "🎒", choices: ["is he", "isn't he", "doesn't he", "wasn't he"], correct: 1 },
+                { q: "They won't be late, ___?", audio: "They won't be late, will they?", icon: "⏰", choices: ["won't they", "will they", "are they", "do they"], correct: 1 },
+                { q: "She can swim, ___?", audio: "She can swim, can't she?", icon: "🏊‍♀️", choices: ["can she", "can't she", "doesn't she", "isn't she"], correct: 1 },
+                { q: "We are ready, ___?", audio: "We are ready, aren't we?", icon: "✨", choices: ["are we", "aren't we", "don't we", "weren't we"], correct: 1 }
+            ],
+            3: [
+                { q: "What does 'predict' mean?", audio: "What does predict mean?", icon: "🔮", choices: ["Guess the future", "Sleep late", "Eat lunch", "Clean room"], correct: 0 },
+                { q: "A smart machine at home is an ___.", audio: "A smart machine at home is an appliance.", icon: "🔌", choices: ["appliance", "animal", "island", "ocean"], correct: 0 },
+                { q: "Science ___ is about space and the future.", audio: "Science fiction is about space and the future.", icon: "🛸", choices: ["fiction", "garden", "kitchen", "market"], correct: 0 },
+                { q: "A small useful tool is a ___.", audio: "A small useful tool is a gadget.", icon: "⌚", choices: ["gadget", "forest", "river", "mountain"], correct: 0 },
+                { q: "'No kidding!' means:", audio: "No kidding means are you serious?", icon: "😲", choices: ["Are you serious?", "Goodbye!", "Good night!", "Thank you!"], correct: 0 }
+            ]
+        };
+
+        let currentSec = 1;
+        let currentIdx = 0;
+        let score = 0;
+        let canAnswer = true;
+
+        function showMenu() {
+            window.speechSynthesis.cancel();
+            document.getElementById('home-screen').classList.add('hidden');
+            document.getElementById('end-screen').classList.add('hidden');
+            document.getElementById('game-screen').classList.add('hidden');
+            document.getElementById('menu-screen').classList.remove('hidden');
+        }
+
+        function goHome() {
+            window.speechSynthesis.cancel();
+            document.getElementById('menu-screen').classList.add('hidden');
+            document.getElementById('end-screen').classList.add('hidden');
+            document.getElementById('game-screen').classList.add('hidden');
+            document.getElementById('home-screen').classList.remove('hidden');
+        }
+
+        function startSection(sec) {
+            currentSec = sec;
+            currentIdx = 0;
+            score = 0;
+            document.getElementById('menu-screen').classList.add('hidden');
+            document.getElementById('game-screen').classList.remove('hidden');
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            canAnswer = true;
+            const qData = easyUnit3[currentSec][currentIdx];
+            document.getElementById('section-title').innerText = `Part ${currentSec} (${currentIdx + 1}/${easyUnit3[currentSec].length})`;
+            document.getElementById('score-display').innerText = `Score: ${score}`;
+            document.getElementById('q-icon').innerText = qData.icon;
+            document.getElementById('question-text').innerText = qData.q;
+
+            const container = document.getElementById('choices-container');
+            container.innerHTML = '';
+
+            qData.choices.forEach((choice, idx) => {
+                const btn = document.createElement('button');
+                btn.className = 'btn choice-btn';
+                btn.innerText = `${String.fromCharCode(65 + idx)}. ${choice}`;
+                btn.onclick = () => selectAnswer(idx, qData.correct, btn);
+                container.appendChild(btn);
+            });
+
+            speakQuestion();
+        }
+
+        function speakQuestion() {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const qData = easyUnit3[currentSec][currentIdx];
+                const utterance = new SpeechSynthesisUtterance(qData.audio || qData.q);
+                utterance.lang = 'en-US';
+                utterance.rate = 0.88;
+                window.speechSynthesis.speak(utterance);
+            }
+        }
+
+        function selectAnswer(selectedIdx, correctIdx, btnElement) {
+            if (!canAnswer) return;
+            canAnswer = false;
+            window.speechSynthesis.cancel();
+
+            const allBtns = document.querySelectorAll('.choice-btn');
+
+            if (selectedIdx === correctIdx) {
+                btnElement.classList.add('correct');
+                score += 10;
+            } else {
+                btnElement.classList.add('wrong');
+                allBtns[correctIdx].classList.add('correct');
+            }
+
+            document.getElementById('score-display').innerText = `Score: ${score}`;
+
+            setTimeout(() => {
+                currentIdx++;
+                if (currentIdx < easyUnit3[currentSec].length) {
+                    loadQuestion();
+                } else {
+                    finishSection();
+                }
+            }, 1100);
+        }
+
+        function finishSection() {
+            window.speechSynthesis.cancel();
+            document.getElementById('game-screen').classList.add('hidden');
+            document.getElementById('end-screen').classList.remove('hidden');
+
+            document.getElementById('final-score').innerText = `${score} / 50 pts`;
+
+            if (score >= 30) {
+                document.getElementById('end-title').innerText = "Awesome Job! 🌟";
+                document.getElementById('end-desc').innerText = "You did great on Unit 3!";
+                document.getElementById('end-emoji').innerText = "🏆✨";
+            } else {
+                document.getElementById('end-title').innerText = "Nice Try! 💪";
+                document.getElementById('end-desc').innerText = "Try again to get more points!";
+                document.getElementById('end-emoji').innerText = "⭐";
+            }
+        }
+    </script>
+</body>
+</html>
